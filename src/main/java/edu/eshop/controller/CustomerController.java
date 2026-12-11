@@ -25,4 +25,14 @@ public class CustomerController {
         return service.allCustomer();
     }
 
+    @GetMapping("/search-by-name")
+    public List<Customer> searchByName(@RequestParam(name = "name") String name){
+        return service.searchByName(name);
+    }
+
+    @GetMapping("/search-by-address")
+    public List<Customer> searchByAddress(@RequestParam(name = "address") String address){
+        return service.searchByAddress(address);
+    }
+
 }

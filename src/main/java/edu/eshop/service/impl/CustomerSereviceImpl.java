@@ -38,4 +38,24 @@ public class CustomerSereviceImpl implements CustomerService {
         return customerArrayList;
 
     }
+
+    @Override
+    public List<Customer> searchByName(String name) {
+        List<CustomerEntity> customerEntityList = repository.findByName(name);
+        ArrayList<Customer> customerArrayList = new ArrayList<>();
+
+        customerEntityList.forEach(customerEntity -> customerArrayList.add(modelMapper.map(customerEntity, Customer.class)));
+
+        return customerArrayList;
+    }
+
+    @Override
+    public List<Customer> searchByAddress(String address) {
+        List<CustomerEntity> customerEntityList = repository.findByAddress(address);
+        ArrayList<Customer> customerArrayList = new ArrayList<>();
+
+        customerEntityList.forEach(customerEntity -> customerArrayList.add(modelMapper.map(customerEntity, Customer.class)));
+
+        return customerArrayList;
+    }
 }
